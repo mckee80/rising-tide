@@ -1,3 +1,13 @@
-# Netlify redirects
-# Add redirects here when migrating from an old site
-# Example: /old-page  /new-page  301
+# Send the bare Netlify address to the real domain so it isn't a second copy of
+# the site. Branch deploys use their own host (staging--rising-tide-timber.netlify.app),
+# so staging is unaffected. Assumes the Netlify project is named
+# rising-tide-timber: update this line if it's named anything else.
+https://rising-tide-timber.netlify.app/*   https://risingtidetimberframes.com/:splat   301!
+
+# Old WordPress URLs (site as of 2026-12-09). /portfolio/ and /contact/ keep
+# their paths. /hello-world/ (default WP post) and /privacy-policy/ are left to 404
+# on purpose: there is no equivalent page to send them to.
+/request-a-quote/      /contact/              301
+/request-a-quote       /contact/              301
+/sitemap_index.xml     /sitemap-index.xml     301
+/wp-sitemap.xml        /sitemap-index.xml     301

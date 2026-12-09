@@ -3,7 +3,9 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "20"
+  # Node builds the static site only; nothing runs on the deployed site.
+  # Astro 7 requires Node >= 22.12.0.
+  NODE_VERSION = "22"
 
 # Security headers
 [[headers]]

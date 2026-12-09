@@ -1,7 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import { siteConfig } from '@/config/site';
-const base = import.meta.env.BASE_URL;
 
 interface Props {
   frontmatter: {
@@ -57,7 +56,7 @@ const articleSchema = {
     <div class="container-max">
       <div class="max-w-3xl mx-auto">
         <!-- Back to blog -->
-        <a href={`${base}blog/`} class="inline-flex items-center gap-2 text-brand-primary hover:text-brand-primary-dark transition-colors mb-8">
+        <a href={`/blog/`} class="inline-flex items-center gap-2 text-brand-primary hover:text-brand-primary-dark transition-colors mb-8">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>

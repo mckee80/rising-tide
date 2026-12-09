@@ -23,11 +23,13 @@ export const siteConfig = {
     },
     email: 'info@risingtidetimberframes.com',
     address: {
-      street: 'West Reading',
-      city: 'West Reading',
+      // Shop address from their current site's contact page (2026-12-09).
+      // Confirm they still occupy it: LoopNet listed the building for lease in 2024.
+      street: '1639 Mulberry St',
+      city: 'Reading',
       state: 'PA',
-      zip: '19611',
-      full: 'West Reading, PA 19611',
+      zip: '19604',
+      full: '1639 Mulberry St, Reading, PA 19604',
     },
     hours: {
       days: 'Monday - Friday',
@@ -94,7 +96,7 @@ export const siteConfig = {
   // ============================================================
   seo: {
     titleTemplate: '%s | Rising Tide Timber Frames',
-    defaultTitle: 'Custom Timber Frame Homes & Structures | Rising Tide Timber Frames | West Reading, PA',
+    defaultTitle: 'Custom Timber Frame Homes & Structures | Rising Tide Timber Frames | Reading, PA',
     defaultDescription:
       'Rising Tide Timber Frames designs, fabricates, and installs custom timber frame homes, barns, pavilions, and structures in Pennsylvania. Traditional hand-cut joinery meets modern craftsmanship.',
     defaultImage: '/images/og-image.jpg',
@@ -107,7 +109,7 @@ export const siteConfig = {
       'timber frame pavilions',
       'timber framing Pennsylvania',
       'heavy timber construction',
-      'West Reading PA timber frames',
+      'Reading PA timber frames',
       'heirloom timber structures',
       'post and beam construction',
       'Douglas fir timber frames',
@@ -232,23 +234,8 @@ export const siteConfig = {
   // ============================================================
   // TESTIMONIALS
   // ============================================================
-  testimonials: [
-    {
-      quote:
-        'Rising Tide brought our dream timber frame home to life. The craftsmanship is extraordinary — every joint, every timber is a work of art. Our home will stand for generations.',
-      author: 'The Henderson Family',
-    },
-    {
-      quote:
-        'From the initial design consultation to the final peg, the team at Rising Tide exceeded every expectation. Their attention to detail and passion for the craft is evident in every piece of our barn.',
-      author: 'Mark & Susan R.',
-    },
-    {
-      quote:
-        'We wanted a timber frame pavilion that would be the centerpiece of our backyard. Rising Tide delivered something beyond what we imagined. The quality of their hand-cut joinery is remarkable.',
-      author: 'David P.',
-    },
-  ],
+  // Real client quotes only, with permission. The 2026-03 draft had placeholders.
+  testimonials: [] as { quote: string; author: string }[],
 
   // ============================================================
   // FAQ
@@ -282,7 +269,7 @@ export const siteConfig = {
     {
       question: 'What areas do you serve?',
       answer:
-        'Based in West Reading, Pennsylvania, we serve clients throughout Berks County, Lancaster County, Chester County, Montgomery County, the Lehigh Valley, and the greater Philadelphia region. We also take on select projects throughout the Mid-Atlantic and Northeast. Contact us to discuss your project location.',
+        'Based in Reading, Pennsylvania, we serve clients throughout Berks County, Lancaster County, Chester County, Montgomery County, the Lehigh Valley, and the greater Philadelphia region. We also take on select projects throughout the Mid-Atlantic and Northeast. Contact us to discuss your project location.',
     },
     {
       question: 'Can I visit your shop to see the work in progress?',

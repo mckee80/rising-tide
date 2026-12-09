@@ -7,8 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://mckee80.github.io',
-  base: '/rising-tide/',
+  site: 'https://risingtidetimberframes.com',
   output: 'static',
   compressHTML: true,
   integrations: [mdx(), sitemap()],

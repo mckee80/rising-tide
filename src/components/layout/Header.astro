@@ -2,7 +2,6 @@
 import { siteConfig } from '@/config/site';
 
 const navigation = siteConfig.navigation.main;
-const base = import.meta.env.BASE_URL;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-surface-warm/95 backdrop-blur-sm transition-all duration-300" id="header">
@@ -19,8 +18,8 @@ const base = import.meta.env.BASE_URL;
   <div class="container-max">
     <nav class="flex items-center justify-between h-16">
       <!-- Logo -->
-      <a href={base} class="flex items-center gap-3">
-        <img src={`${base}images/logo.svg`} alt="" role="presentation" class="w-8 h-8" width="32" height="32" />
+      <a href="/" class="flex items-center gap-3">
+        <img src="/images/logo.svg" alt="" role="presentation" class="w-8 h-8" width="32" height="32" />
         <div class="leading-tight">
           <span class="font-heading text-xl text-brand-primary block">{siteConfig.shortName}</span>
           <span class="text-[10px] uppercase tracking-widest text-brand-dark-light hidden sm:block">Timber Frames</span>
@@ -43,7 +42,7 @@ const base = import.meta.env.BASE_URL;
         {navigation.map((item) => (
           <li role="none">
             <a
-              href={`${base}${item.href.slice(1)}`}
+              href={item.href}
               class="nav-link text-sm font-medium text-brand-dark uppercase tracking-wide relative hover:text-brand-primary transition-colors after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-brand-primary after:transition-all hover:after:w-full"
               role="menuitem"
             >
@@ -69,7 +68,7 @@ const base = import.meta.env.BASE_URL;
         {navigation.map((item) => (
           <li role="none">
             <a
-              href={`${base}${item.href.slice(1)}`}
+              href={item.href}
               class="block py-2 text-brand-dark font-medium text-sm uppercase tracking-wide hover:text-brand-primary transition-colors"
               role="menuitem"
             >

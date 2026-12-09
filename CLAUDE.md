@@ -1,6 +1,6 @@
 # Rising Tide Timber Frames — Website
 
-Built on the **beacon-base-astro-template** (Astro 5 + Tailwind CSS 4 + MDX).
+Built on the **beacon-base-astro-template**, upgraded 2026-12-09 to Astro 7 + Tailwind CSS 4.3 + MDX. Deploys to Netlify (moved off GitHub Pages).
 
 ## Quick Start
 ```bash
@@ -11,7 +11,7 @@ npm run preview  # Preview production build
 ```
 
 ## Architecture
-- **Astro 5** — Static site generator, no SSR
+- **Astro 7** (pinned `~7.3.8`; see TODO for why not 7.4) — Static site generator, no SSR. Node >= 22.12
 - **Tailwind CSS 4** — via `@tailwindcss/vite` plugin, configured in `@theme` block in `global.css`
 - **MDX** — for blog posts
 - **Sitemap** — auto-generated
