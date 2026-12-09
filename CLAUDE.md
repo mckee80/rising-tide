@@ -6,7 +6,7 @@ Built on the **beacon-base-astro-template**, upgraded 2026-12-09 to Astro 7 + Ta
 
 - **Family favor build** for Sean's relative, owner of a timber frame shop in Reading, PA. Not a Beacon Local client sale: no SOW or pitch framing. Build standards are the same as client sites.
 - **Never invent facts.** No made-up testimonials, prices, timelines, credentials, counts or claims. The March 2026 draft had placeholder copy; anything not confirmed by the owner is listed in `TODO.md` under "Confirm with the owner". Mark gaps as pending instead of filling them.
-- **Content direction** is in `content-plan.md`: competitor grades, where to beat them (hand-cut proof, installed prices, project case studies, Berks permit facts, excuse-first FAQ, named people and real dates), and the owner interview questions. Background audit: `c:\sourceeacon-workspace\outreach\consultsising-tide-timber-frames.md`.
+- **Content direction** is in `content-plan.md`: competitor grades, where to beat them (hand-cut proof, installed prices, project case studies, Berks permit facts, excuse-first FAQ, named people and real dates), and the owner interview questions. Background audit: `beacon-workspace/outreach/consults/rising-tide-timber-frames.md`.
 - **Writing rules** (from Sean's global instructions): no em dashes; no generic or hype copy; test every sentence with "could a competitor paste this unchanged?"
 - **Live site** risingtidetimberframes.com is still the old WordPress site until the DNS cutover (see `TODO.md` Launch).
 
