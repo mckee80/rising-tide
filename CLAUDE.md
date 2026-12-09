@@ -2,6 +2,24 @@
 
 Built on the **beacon-base-astro-template**, upgraded 2026-12-09 to Astro 7 + Tailwind CSS 4.3 + MDX. Deploys to Netlify (moved off GitHub Pages).
 
+## Project context (read first)
+
+- **Family favor build** for Sean's relative, owner of a timber frame shop in Reading, PA. Not a Beacon Local client sale: no SOW or pitch framing. Build standards are the same as client sites.
+- **Never invent facts.** No made-up testimonials, prices, timelines, credentials, counts or claims. The March 2026 draft had placeholder copy; anything not confirmed by the owner is listed in `TODO.md` under "Confirm with the owner". Mark gaps as pending instead of filling them.
+- **Content direction** is in `content-plan.md`: competitor grades, where to beat them (hand-cut proof, installed prices, project case studies, Berks permit facts, excuse-first FAQ, named people and real dates), and the owner interview questions. Background audit: `beacon-workspace/outreach/consults/rising-tide-timber-frames.md`.
+- **Writing rules** (from Sean's global instructions): no em dashes; no generic or hype copy; test every sentence with "could a competitor paste this unchanged?"
+- **Live site** risingtidetimberframes.com is still the old WordPress site until the DNS cutover (see `TODO.md` Launch).
+
+## Workflow
+
+- Netlify project `rising-tide-timber` (team Riverstone). `master` deploys production; `staging` deploys to https://staging--rising-tide-timber.netlify.app.
+- Make changes on `staging`, have them reviewed there, then merge to `master` to go live.
+- Staging is noindex automatically: `SEOHead.astro` turns on noindex when Netlify's `CONTEXT` is `branch-deploy` or `deploy-preview`. Never change that default to opt-out.
+- `public/_redirects` sends the bare `rising-tide-timber.netlify.app` to the domain. If the Netlify project is ever renamed, update that line.
+- Commit when asked. Don't push commits that don't change the site (TODO, notes, docs); they go out with the next real change.
+- **Astro is pinned `~7.3.8` on purpose.** Astro 7.4.x requires rolldown 1.3.4, whose Windows arm64 binary is blocked by Smart App Control on Sean's laptop. Don't bump Astro or work around the block; there's a TODO to retry later. If `npm install` leaves a broken rolldown binding, delete `node_modules` and `package-lock.json` and reinstall.
+- Netlify builds on Node 22 (`netlify.toml`).
+
 ## Quick Start
 ```bash
 npm install
