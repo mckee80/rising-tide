@@ -66,7 +66,7 @@ const portfolioItems = [
   breadcrumbs={[{ name: 'Portfolio', url: '/portfolio/' }]}
 >
   <!-- Hero -->
-  <section class="pt-36 pb-16 bg-gradient-to-br from-brand-primary/10 to-transparent">
+  <section class="page-hero pt-36 pb-16">
     <div class="container-max">
       <div class="max-w-3xl mx-auto text-center">
         <span class="section-label">Our Work</span>
@@ -84,7 +84,7 @@ const portfolioItems = [
       <div class="flex flex-wrap justify-center gap-3" id="portfolio-filters">
         {portfolioCategories.map((cat, i) => (
           <button
-            class={`px-5 py-2 rounded-full text-sm font-medium transition-all ${i === 0 ? 'bg-brand-primary text-white' : 'bg-white text-brand-dark-light hover:bg-brand-primary/10 hover:text-brand-primary'}`}
+            class={`px-5 py-2 rounded-full text-sm font-medium transition-all ${i === 0 ? 'bg-brand-primary text-brand-dark' : 'bg-white text-brand-dark-light hover:bg-brand-primary/10 hover:text-brand-primary-dark'}`}
             data-filter={cat === 'All' ? 'all' : cat}
           >
             {cat}
@@ -111,7 +111,7 @@ const portfolioItems = [
               </div>
             </div>
             <div class="p-6">
-              <span class="text-xs uppercase tracking-wider text-brand-primary font-semibold">{item.category}</span>
+              <span class="text-xs uppercase tracking-wider text-brand-primary-dark font-semibold">{item.category}</span>
               <h3 class="text-lg mt-1 mb-2">{item.title}</h3>
               <p class="text-brand-dark-light text-sm">{item.description}</p>
             </div>
@@ -149,11 +149,11 @@ const portfolioItems = [
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       buttons.forEach(b => {
-        b.classList.remove('bg-brand-primary', 'text-white');
+        b.classList.remove('bg-brand-primary', 'text-brand-dark');
         b.classList.add('bg-white', 'text-brand-dark-light');
       });
       btn.classList.remove('bg-white', 'text-brand-dark-light');
-      btn.classList.add('bg-brand-primary', 'text-white');
+      btn.classList.add('bg-brand-primary', 'text-brand-dark');
 
       const filter = btn.getAttribute('data-filter');
       items.forEach(item => {
