@@ -8,6 +8,7 @@ Answers from the 2026-12-09 call are in `owner-interview-notes.md`. Still open:
 - [ ] Mike's last name, and how each of them wants to be named and described on the site [high] @client
 - [ ] Project details for the photos: type, town, year, size, species, joinery, duration, rough cost, problem solved (for 8-12 case studies) [high] @client
 - [ ] Past clients willing to give a quote or review, ideally from those projects [med] @client
+- [ ] Client OK to show each photographed project before launch; home page uses photo #259 (hero, barn frame; a car and road are visible at the edge), #25, #233, #76 (numbers from the photo contact sheets) [high] @client
 - [ ] Which prices and timelines can be published (call numbers were ballpark; pergola "30 to 50" garbled) [med] @client
 - [ ] Engineer's name: "Perry Built Consulting PLLC", Boise (spelling from the transcript) [low] @client
 - [ ] Jim's frames-raised count (garbled: 75 or 200; Mike said about 300) [low] @client
