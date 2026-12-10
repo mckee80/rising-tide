@@ -49,8 +49,6 @@ const fullImageUrl = new URL(image, siteConfig.url).href;
 <!-- Geo Tags (Local SEO) -->
 <meta name="geo.region" content={`US-${siteConfig.contact.address.state}`} />
 <meta name="geo.placename" content={siteConfig.contact.address.city} />
-<meta name="geo.position" content={`${siteConfig.contact.geo.lat};${siteConfig.contact.geo.lng}`} />
-<meta name="ICBM" content={`${siteConfig.contact.geo.lat}, ${siteConfig.contact.geo.lng}`} />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={type} />

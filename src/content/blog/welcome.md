@@ -32,8 +32,8 @@ Timber framing uses up to 30% less wood than conventional construction. Wood is 
 
 ## The Rising Tide Difference
 
-At Rising Tide Timber Frames, we honor this centuries-old tradition by hand-cutting every joint in our workshop. While modern CNC machines can cut joints quickly, we believe there's no substitute for the care, attention, and quality that comes from a craftsman's hands.
+At Rising Tide Timber Frames, we honor this centuries-old tradition by hand-cutting every joint. While modern CNC machines can cut joints quickly, we believe there's no substitute for the care, attention, and quality that comes from a craftsman's hands.
 
 Every timber we shape, every mortise we cut, and every peg we drive is done with the same dedication to quality that timber framers have upheld for centuries.
 
-**Interested in learning more?** [Contact us](/contact/) to discuss your timber frame project or [visit our workshop](/contact/) to see the craft in action.
+**Interested in learning more?** [Contact us](/contact/) to discuss your timber frame project.

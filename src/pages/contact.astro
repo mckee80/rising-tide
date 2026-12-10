@@ -138,24 +138,6 @@ import { siteConfig } from '@/config/site';
           </div>
 
           <div class="pt-6 border-t border-surface-alt">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-2">Shop Hours</h3>
-            <div class="text-brand-dark-light">
-              <p>{siteConfig.contact.hours.shop.days}: {siteConfig.contact.hours.shop.time}</p>
-              <p class="mt-1">Consultations: {siteConfig.contact.hours.consultations.days}, {siteConfig.contact.hours.consultations.time}</p>
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-surface-alt">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-2">Visit Our Workshop</h3>
-            <p class="text-brand-dark-light mb-4">
-              We welcome visitors to our workshop by appointment. See our craftsmen at work, view timber samples, and discuss your project in person.
-            </p>
-            <a href={`tel:${siteConfig.contact.phone.primary}`} class="btn btn-primary">
-              Schedule a Visit
-            </a>
-          </div>
-
-          <div class="pt-6 border-t border-surface-alt">
             <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-4">What to Expect</h3>
             <ul class="space-y-3 text-brand-dark-light">
               {['Response within one business day', 'Free initial project consultation', 'Honest assessment & realistic timelines', 'No pressure, no commitment'].map((item) => (

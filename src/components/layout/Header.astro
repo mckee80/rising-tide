@@ -5,10 +5,10 @@ const navigation = siteConfig.navigation.main;
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-surface-warm/95 backdrop-blur-sm transition-all duration-300" id="header">
-  <!-- Top bar with phone and hours -->
+  <!-- Top bar with location and phone -->
   <div class="bg-brand-dark text-white text-xs py-2 hidden md:block">
     <div class="container-max flex justify-between items-center">
-      <span>{siteConfig.contact.hours.full}</span>
+      <span>{siteConfig.contact.address.city}, {siteConfig.contact.address.state}</span>
       <a href={`tel:${siteConfig.contact.phone.primary}`} class="hover:text-brand-primary-light transition-colors">
         {siteConfig.contact.phone.formatted}
       </a>
