@@ -16,13 +16,15 @@ Answers from the 2026-12-09 call are in `owner-interview-notes.md`. Still open:
 
 ## Build
 - [ ] Voice and content pass from `owner-interview-notes.md`: lead with custom detail, restoration, and the architect-builder role rather than hand-cut alone [high] @bl
-- [ ] Match the design of the current WordPress site (owner wants to keep its look) once logo files arrive [high] @bl
+- [x] Match the old WordPress site's colors, fonts, header, footer and buttons (dark heroes, cream for long reading, dark text on green for contrast)
+- [ ] Old site's photo-and-text row layouts on home and service pages, during the content pass [med] @bl
+- [ ] Replace the logo images taken from the old site (`public/images/logo-light.webp`, `logo-dark.png`) with Jim's source files; favicon and schema logo still use the template `logo.svg` [med] @bl [blocker: waiting on logo files]
 - [ ] Restoration & Repair service page (confirmed: a large share of current work) [med] @bl
 - [ ] Turn portfolio photos into project case-study pages [high] @bl
 - [ ] Pages for pool houses, pergolas, entryways (only residences, trusses, barns, pavilions have pages) [med] @bl
 - [ ] Process and pricing guidance page (cost drivers, lead times) [med] @bl
 - [ ] Privacy policy page (contact form collects personal data; old /privacy-policy/ currently 404s) [med] @bl
-- [ ] Real logo and OG image (`public/images/og-image.jpg` 1200x630) [med] @both
+- [ ] OG image (`public/images/og-image.jpg` 1200x630) [med] @bl
 - [ ] Bump Astro to 7.4.x once Windows Smart App Control trusts the newer rolldown binary (7.4.14 pins rolldown 1.3.4, whose arm64 .node file was blocked locally on 2026-12-09) [low] @bl
 
 ## Launch
