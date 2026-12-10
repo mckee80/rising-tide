@@ -5,28 +5,30 @@
    Warm, natural palette inspired by wood, earth, and craftsmanship
    ============================================================ */
 @theme {
-  /* Primary — warm timber gold */
-  --color-brand-primary: #8B6914;
-  --color-brand-primary-dark: #6B5010;
-  --color-brand-primary-light: #B8942E;
+  /* Colors and fonts match the previous WordPress site (owner wants to keep its look). */
 
-  /* Accent — forest green (nature, sustainability) */
-  --color-brand-accent: #2C4A3E;
-  --color-brand-accent-dark: #1E3329;
-  --color-brand-accent-light: #3D6B5A;
+  /* Primary: the old site's green. Use as a background (buttons, bars) with dark text on it;
+     white on it fails contrast. -dark is for green text on cream, -light for green text on dark. */
+  --color-brand-primary: #7EB05D;
+  --color-brand-primary-dark: #44692F;
+  --color-brand-primary-light: #A3C98A;
 
-  /* Text / Dark — charcoal (timber-inspired) */
-  --color-brand-dark: #1C1C1C;
-  --color-brand-dark-light: #4A4A4A;
+  /* Accent: the old site's header brown and near-black page color */
+  --color-brand-accent: #493C32;
+  --color-brand-accent-dark: #181411;
+  --color-brand-accent-light: #6B5A4C;
 
-  /* Surfaces — warm natural tones */
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F5F0E8;
-  --color-surface-warm: #FDFAF5;
+  /* Text on light backgrounds */
+  --color-brand-dark: #181411;
+  --color-brand-dark-light: #594C42;
 
-  /* Fonts — Playfair Display for headings (traditional elegance), Source Sans for body */
-  --font-heading: "Playfair Display", Georgia, serif;
-  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  /* Surfaces: the old site's cream, used for long reading */
+  --color-surface: #FBF9F7;
+  --color-surface-alt: #EFEBE7;
+  --color-surface-warm: #F7F4F0;
+
+  --font-heading: "Crimson Text", Georgia, serif;
+  --font-sans: "Roboto", system-ui, sans-serif;
 }
 
 /* ============================================================
@@ -52,18 +54,20 @@
 
   body {
     @apply text-brand-dark bg-surface-warm font-sans;
-    line-height: 1.7;
+    font-size: 1.125rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading font-normal text-brand-dark;
+    @apply font-heading font-bold text-brand-dark;
     line-height: 1.2;
   }
 
   h1 {
     font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
   }
 
   h2 {
@@ -89,11 +93,11 @@
    ============================================================ */
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center px-7 py-3 font-sans text-sm font-semibold uppercase tracking-wider border-2 border-transparent rounded-sm transition-all duration-300;
+    @apply inline-flex items-center justify-center px-7 py-3 font-sans text-base font-bold border-2 border-transparent rounded-full transition-all duration-300;
   }
 
   .btn-primary {
-    @apply bg-brand-primary text-white border-brand-primary hover:bg-brand-primary-dark hover:border-brand-primary-dark hover:-translate-y-0.5 hover:shadow-lg;
+    @apply bg-brand-primary text-brand-dark border-brand-primary hover:bg-brand-primary-light hover:border-brand-primary-light hover:-translate-y-0.5 hover:shadow-lg;
   }
 
   .btn-outline {
@@ -117,7 +121,7 @@
   }
 
   .section-label {
-    @apply inline-block text-xs font-semibold uppercase tracking-widest text-brand-primary mb-2;
+    @apply inline-block text-xs font-semibold uppercase tracking-widest text-brand-primary-dark mb-2;
   }
 
   .section-title {
@@ -154,14 +158,30 @@
 }
 
 .service-icon {
-  @apply w-12 h-12 mb-4 text-brand-primary;
+  @apply w-12 h-12 mb-4 text-brand-primary-dark;
 }
 
 /* ============================================================
    HERO
    ============================================================ */
-.hero-gradient {
-  background: linear-gradient(135deg, #F5F0E8 0%, #FDFAF5 50%, #EDE5D8 100%);
+/* Dark page heroes and dark photo rows, like the old site. Unlayered so it beats the
+   light-page utility classes inside the markup. */
+.page-hero, .dark-section {
+  @apply bg-brand-accent-dark;
+}
+.page-hero h1, .page-hero h2,
+.dark-section h2, .dark-section h3 {
+  color: var(--color-surface-alt);
+}
+.page-hero p, .dark-section p {
+  color: rgb(239 235 231 / 0.85);
+}
+.page-hero .section-label, .dark-section .section-label,
+.page-hero [class*="text-brand-primary"], .dark-section [class*="text-brand-primary"] {
+  color: var(--color-brand-primary-light);
+}
+.page-hero .btn-outline {
+  @apply border-surface-alt text-surface-alt hover:bg-surface-alt hover:text-brand-dark;
 }
 
 /* ============================================================
@@ -176,7 +196,7 @@
 }
 
 .trust-icon {
-  @apply text-brand-primary font-bold;
+  @apply text-brand-primary-dark font-bold;
 }
 
 /* ============================================================
@@ -314,7 +334,7 @@
 }
 
 .process-number {
-  @apply absolute left-0 top-0 w-10 h-10 bg-brand-primary text-white rounded-full flex items-center justify-center font-heading text-lg font-bold;
+  @apply absolute left-0 top-0 w-10 h-10 bg-brand-primary text-brand-dark rounded-full flex items-center justify-center font-heading text-lg font-bold;
 }
 
 /* ============================================================

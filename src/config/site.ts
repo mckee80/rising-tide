@@ -22,32 +22,13 @@ export const siteConfig = {
       formatted: '(484) 955-1587',
     },
     email: 'info@risingtidetimberframes.com',
+    // PLACEHOLDER for staging previews only. They left the Mulberry St shop and are
+    // looking for a new one (owner call, 2026-12-09). Remove `full` (or replace with the
+    // new shop) before launch. Not used in schema; no hours or coordinates until then.
     address: {
-      // Shop address from their current site's contact page (2026-12-09).
-      // Confirm they still occupy it: LoopNet listed the building for lease in 2024.
-      street: '1639 Mulberry St',
       city: 'Reading',
       state: 'PA',
-      zip: '19604',
       full: '1639 Mulberry St, Reading, PA 19604',
-    },
-    hours: {
-      days: 'Monday - Friday',
-      time: 'By Appointment',
-      full: 'Mon-Fri by appointment',
-      shop: {
-        days: 'Monday - Friday',
-        time: '7:00 AM - 5:00 PM',
-        location: 'Workshop',
-      },
-      consultations: {
-        days: 'Monday - Saturday',
-        time: 'By Appointment',
-      },
-    },
-    geo: {
-      lat: 40.3340,
-      lng: -75.9474,
     },
   },
 
@@ -270,11 +251,6 @@ export const siteConfig = {
       question: 'What areas do you serve?',
       answer:
         'Based in Reading, Pennsylvania, we serve clients throughout Berks County, Lancaster County, Chester County, Montgomery County, the Lehigh Valley, and the greater Philadelphia region. We also take on select projects throughout the Mid-Atlantic and Northeast. Contact us to discuss your project location.',
-    },
-    {
-      question: 'Can I visit your shop to see the work in progress?',
-      answer:
-        'Absolutely! We welcome visitors to our workshop by appointment. Seeing timbers being hand-cut and joined is one of the best ways to appreciate the craft and understand the quality that goes into every Rising Tide frame. Contact us to schedule a visit.',
     },
     {
       question: 'Do you work with existing architectural plans?',

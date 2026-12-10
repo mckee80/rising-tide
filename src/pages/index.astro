@@ -5,26 +5,24 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout>
   <!-- Hero Section -->
-  <section class="relative min-h-[80vh] flex items-center pt-36 pb-20 overflow-hidden" id="hero">
-    <div class="absolute inset-0 hero-gradient opacity-50 -z-10"></div>
-    <!-- Decorative timber frame silhouette -->
-    <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-[0.03] -z-10 hidden lg:block">
-      <svg viewBox="0 0 400 600" fill="currentColor" class="w-full h-full text-brand-dark">
-        <rect x="50" y="50" width="30" height="500" />
-        <rect x="320" y="50" width="30" height="500" />
-        <rect x="50" y="50" width="300" height="30" />
-        <rect x="50" y="250" width="300" height="20" />
-        <rect x="160" y="50" width="80" height="200" transform="rotate(45 200 150)" />
-        <rect x="160" y="50" width="80" height="200" transform="rotate(-45 200 150)" />
-      </svg>
-    </div>
+  <section class="page-hero isolate relative min-h-[80vh] flex items-center pt-36 pb-20 overflow-hidden" id="hero">
+    <img
+      src="/images/home/hero-barn-frame-1920.webp"
+      srcset="/images/home/hero-barn-frame-1200.webp 1200w, /images/home/hero-barn-frame-1920.webp 1920w"
+      sizes="100vw"
+      alt="Timber frame barn raised on an old brick foundation"
+      width="1920" height="1440"
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 w-full h-full object-cover object-[70%_50%]"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-accent-dark via-brand-accent-dark/80 to-brand-accent-dark/30"></div>
     <div class="container-max">
-      <p class="text-sm uppercase tracking-widest text-brand-primary font-semibold mb-4">
+      <p class="text-sm uppercase tracking-widest text-brand-primary-dark font-semibold mb-4">
         Reading, PA &middot; Serving Pennsylvania & the Mid-Atlantic
       </p>
       <h1 class="text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
         Crafting Heirloom<br />
-        <span class="text-brand-primary">Timber Frame Structures</span>
+        <span class="text-brand-primary-dark">Timber Frame Structures</span>
       </h1>
       <p class="text-lg md:text-xl text-brand-dark-light mb-8 max-w-2xl">
         We specialize in the art of heavy timber construction — marrying traditional hand-cut joinery with modern tools to design, fabricate, and install exquisite timber frame homes, barns, pavilions, and more.
@@ -65,19 +63,19 @@ import { siteConfig } from '@/config/site';
   </section>
 
   <!-- About / Intro -->
-  <section class="section-padding" id="about">
+  <section class="dark-section section-padding" id="about">
     <div class="container-max">
       <div class="about-grid">
         <div>
-          <div class="w-full aspect-[4/3] rounded-xl shadow-xl bg-surface-alt flex items-center justify-center overflow-hidden">
-            <div class="text-center p-8">
-              <svg class="w-16 h-16 text-brand-primary/30 mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
-              </svg>
-              <p class="text-brand-dark-light text-sm">Timber frame craftsmanship photo</p>
-            </div>
-          </div>
+          <img
+            src="/images/home/shop-truss-1600.webp"
+            srcset="/images/home/shop-truss-800.webp 800w, /images/home/shop-truss-1600.webp 1600w"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            alt="Fitting a curved-brace truss in the shop"
+            width="1600" height="1200"
+            loading="lazy"
+            class="w-full aspect-[4/3] object-cover shadow-xl"
+          />
         </div>
         <div>
           <span class="section-label">The Art of Timber Framing</span>
@@ -94,7 +92,7 @@ import { siteConfig } from '@/config/site';
           </div>
           <a
             href="/about/"
-            class="inline-flex items-center gap-2 text-brand-primary hover:text-brand-primary-dark transition-colors font-medium mt-4"
+            class="inline-flex items-center gap-2 text-brand-primary-dark hover:text-brand-dark transition-colors font-medium mt-4"
           >
             Learn more about our craft
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -190,7 +188,7 @@ import { siteConfig } from '@/config/site';
             {service.href && (
               <a
                 href={service.href}
-                class="inline-flex items-center gap-1 text-brand-primary hover:text-brand-primary-dark transition-colors font-medium text-sm mt-3"
+                class="inline-flex items-center gap-1 text-brand-primary-dark hover:text-brand-dark transition-colors font-medium text-sm mt-3"
               >
                 Learn more
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -214,7 +212,7 @@ import { siteConfig } from '@/config/site';
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="resource-card">
           <div class="resource-number">
-            <svg class="w-8 h-8 text-brand-primary mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-8 h-8 text-brand-primary-dark mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
             </svg>
           </div>
@@ -225,7 +223,7 @@ import { siteConfig } from '@/config/site';
         </div>
         <div class="resource-card">
           <div class="resource-number">
-            <svg class="w-8 h-8 text-brand-primary mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-8 h-8 text-brand-primary-dark mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
           </div>
@@ -236,7 +234,7 @@ import { siteConfig } from '@/config/site';
         </div>
         <div class="resource-card">
           <div class="resource-number">
-            <svg class="w-8 h-8 text-brand-primary mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-8 h-8 text-brand-primary-dark mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
           </div>
@@ -254,6 +252,19 @@ import { siteConfig } from '@/config/site';
       </div>
     </div>
   </section>
+
+  <!-- Photo band -->
+  <div class="h-[45vh] min-h-[280px] max-h-[520px]">
+    <img
+      src="/images/home/layout-timbers-1920.webp"
+      srcset="/images/home/layout-timbers-1200.webp 1200w, /images/home/layout-timbers-1920.webp 1920w"
+      sizes="100vw"
+      alt="Cut timbers on sawhorses on a frosty morning, with layout marks"
+      width="1920" height="1440"
+      loading="lazy"
+      class="w-full h-full object-cover"
+    />
+  </div>
 
   <!-- Process -->
   <section class="section-padding bg-surface-alt" id="process">
@@ -275,6 +286,16 @@ import { siteConfig } from '@/config/site';
             ))}
           </div>
         </div>
+        <div class="space-y-8">
+        <img
+          src="/images/home/truss-raising-1600.webp"
+          srcset="/images/home/truss-raising-800.webp 800w, /images/home/truss-raising-1600.webp 1600w"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          alt="A timber truss lifted by crane on raising day"
+          width="1600" height="1200"
+          loading="lazy"
+          class="w-full aspect-[4/3] object-cover shadow-lg"
+        />
         <div class="bg-surface-warm rounded-xl p-8 shadow-lg border border-brand-primary/10">
           <h3 class="text-2xl mb-6">Wood Species We Work With</h3>
           <p class="text-brand-dark-light mb-6">
@@ -290,6 +311,7 @@ import { siteConfig } from '@/config/site';
               Not sure which species is right for your project? We'll help you choose based on structural requirements, aesthetics, and budget during the design phase.
             </p>
           </div>
+        </div>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ import { siteConfig } from '@/config/site';
   breadcrumbs={[{ name: 'Services', url: '/services/' }]}
 >
   <!-- Hero -->
-  <section class="pt-36 pb-16 bg-gradient-to-br from-brand-primary/10 to-transparent">
+  <section class="page-hero pt-36 pb-16">
     <div class="container-max">
       <div class="max-w-3xl">
         <span class="section-label">Services</span>
@@ -83,7 +83,7 @@ import { siteConfig } from '@/config/site';
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
         {siteConfig.process.map((step) => (
           <div class="bg-white rounded-xl p-6 shadow-sm text-center border border-surface-alt">
-            <div class="w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 font-heading text-xl font-bold">
+            <div class="w-12 h-12 bg-brand-primary text-brand-dark rounded-full flex items-center justify-center mx-auto mb-4 font-heading text-xl font-bold">
               {step.step}
             </div>
             <h3 class="text-lg mb-2">{step.title}</h3>

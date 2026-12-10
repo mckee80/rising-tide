@@ -9,7 +9,7 @@ import { siteConfig } from '@/config/site';
   breadcrumbs={[{ name: 'Contact', url: '/contact/' }]}
 >
   <!-- Hero -->
-  <section class="pt-36 pb-16 bg-gradient-to-br from-brand-primary/10 to-transparent">
+  <section class="page-hero pt-36 pb-16">
     <div class="container-max">
       <div class="max-w-3xl mx-auto text-center">
         <span class="section-label">Contact</span>
@@ -105,7 +105,7 @@ import { siteConfig } from '@/config/site';
 
           <div id="form-success" class="hidden text-center py-8">
             <div class="w-14 h-14 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-7 h-7 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <svg class="w-7 h-7 text-brand-primary-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -118,14 +118,14 @@ import { siteConfig } from '@/config/site';
         <div class="space-y-8">
           <div>
             <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-2">Call Us</h3>
-            <a href={`tel:${siteConfig.contact.phone.primary}`} class="text-brand-primary text-lg hover:text-brand-primary-dark transition-colors font-medium">
+            <a href={`tel:${siteConfig.contact.phone.primary}`} class="text-brand-primary-dark text-lg hover:text-brand-dark transition-colors font-medium">
               {siteConfig.contact.phone.formatted}
             </a>
           </div>
 
           <div class="pt-6 border-t border-surface-alt">
             <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-2">Email</h3>
-            <a href={`mailto:${siteConfig.contact.email}`} class="text-brand-primary text-lg hover:text-brand-primary-dark transition-colors font-medium">
+            <a href={`mailto:${siteConfig.contact.email}`} class="text-brand-primary-dark text-lg hover:text-brand-dark transition-colors font-medium">
               {siteConfig.contact.email}
             </a>
           </div>
@@ -138,29 +138,11 @@ import { siteConfig } from '@/config/site';
           </div>
 
           <div class="pt-6 border-t border-surface-alt">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-2">Shop Hours</h3>
-            <div class="text-brand-dark-light">
-              <p>{siteConfig.contact.hours.shop.days}: {siteConfig.contact.hours.shop.time}</p>
-              <p class="mt-1">Consultations: {siteConfig.contact.hours.consultations.days}, {siteConfig.contact.hours.consultations.time}</p>
-            </div>
-          </div>
-
-          <div class="pt-6 border-t border-surface-alt">
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-2">Visit Our Workshop</h3>
-            <p class="text-brand-dark-light mb-4">
-              We welcome visitors to our workshop by appointment. See our craftsmen at work, view timber samples, and discuss your project in person.
-            </p>
-            <a href={`tel:${siteConfig.contact.phone.primary}`} class="btn btn-primary">
-              Schedule a Visit
-            </a>
-          </div>
-
-          <div class="pt-6 border-t border-surface-alt">
             <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-dark-light mb-4">What to Expect</h3>
             <ul class="space-y-3 text-brand-dark-light">
               {['Response within one business day', 'Free initial project consultation', 'Honest assessment & realistic timelines', 'No pressure, no commitment'].map((item) => (
                 <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg class="w-5 h-5 text-brand-primary-dark flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                   </svg>
                   <span>{item}</span>

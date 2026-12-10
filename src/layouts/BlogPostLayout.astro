@@ -56,7 +56,7 @@ const articleSchema = {
     <div class="container-max">
       <div class="max-w-3xl mx-auto">
         <!-- Back to blog -->
-        <a href={`/blog/`} class="inline-flex items-center gap-2 text-brand-primary hover:text-brand-primary-dark transition-colors mb-8">
+        <a href={`/blog/`} class="inline-flex items-center gap-2 text-brand-primary-dark hover:text-brand-dark transition-colors mb-8">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
@@ -67,7 +67,7 @@ const articleSchema = {
         <header class="mb-8">
           <div class="flex flex-wrap gap-2 mb-4">
             {frontmatter.tags?.map((tag) => (
-              <span class="text-xs font-medium uppercase tracking-wider text-brand-primary bg-brand-primary/10 px-3 py-1 rounded-full">
+              <span class="text-xs font-medium uppercase tracking-wider text-brand-primary-dark bg-brand-primary/10 px-3 py-1 rounded-full">
                 {tag}
               </span>
             ))}
@@ -97,7 +97,7 @@ const articleSchema = {
         <div class="mt-12 p-8 bg-gradient-to-br from-brand-primary to-brand-primary-dark rounded-2xl text-center">
           <h3 class="text-white text-2xl mb-2">Ready to Start Your Timber Frame Project?</h3>
           <p class="text-white/85 mb-6">Contact us to discuss your vision and get a free consultation.</p>
-          <a href="/contact/" class="btn btn-primary bg-white text-brand-primary hover:bg-gray-100 border-white">
+          <a href="/contact/" class="btn btn-primary bg-white text-brand-primary-dark hover:bg-gray-100 border-white">
             Get a Free Consultation
           </a>
         </div>
@@ -142,7 +142,7 @@ const articleSchema = {
   }
 
   .prose a {
-    @apply text-brand-primary underline hover:text-brand-primary-dark transition-colors;
+    @apply text-brand-primary-dark underline hover:text-brand-dark transition-colors;
   }
 
   .prose blockquote {

@@ -14,7 +14,7 @@ const posts = (await getCollection('blog')).sort(
   breadcrumbs={[{ name: 'Blog', url: '/blog/' }]}
 >
   <!-- Hero -->
-  <section class="pt-36 pb-16 bg-gradient-to-br from-brand-primary/10 to-transparent">
+  <section class="page-hero pt-36 pb-16">
     <div class="container-max">
       <div class="max-w-3xl">
         <span class="section-label">Blog</span>
@@ -48,13 +48,13 @@ const posts = (await getCollection('blog')).sort(
               <div class="p-6">
                 <div class="flex flex-wrap gap-2 mb-3">
                   {post.data.tags?.slice(0, 2).map((tag) => (
-                    <span class="text-xs font-medium uppercase tracking-wider text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-full">
+                    <span class="text-xs font-medium uppercase tracking-wider text-brand-primary-dark bg-brand-primary/10 px-2 py-0.5 rounded-full">
                       {tag}
                     </span>
                   ))}
                 </div>
                 <h2 class="text-xl font-heading mb-2">
-                  <a href={`/blog/${post.id}/`} class="text-brand-dark hover:text-brand-primary transition-colors">
+                  <a href={`/blog/${post.id}/`} class="text-brand-dark hover:text-brand-primary-dark transition-colors">
                     {post.data.title}
                   </a>
                 </h2>
@@ -65,7 +65,7 @@ const posts = (await getCollection('blog')).sort(
                   <time datetime={post.data.pubDate.toISOString()}>
                     {new Date(post.data.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </time>
-                  <a href={`/blog/${post.id}/`} class="text-brand-primary hover:text-brand-primary-dark font-medium transition-colors">
+                  <a href={`/blog/${post.id}/`} class="text-brand-primary-dark hover:text-brand-dark font-medium transition-colors">
                     Read more →
                   </a>
                 </div>

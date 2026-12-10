@@ -42,22 +42,8 @@ const defaultSchema = {
         '@type': 'PostalAddress',
         addressLocality: siteConfig.contact.address.city,
         addressRegion: siteConfig.contact.address.state,
-        postalCode: siteConfig.contact.address.zip,
         addressCountry: 'US',
       },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: siteConfig.contact.geo.lat,
-        longitude: siteConfig.contact.geo.lng,
-      },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          opens: '07:00',
-          closes: '17:00',
-        },
-      ],
       areaServed: siteConfig.serviceAreas.map((area) => ({
         '@type': 'City',
         name: area,
