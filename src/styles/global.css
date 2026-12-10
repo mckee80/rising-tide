@@ -164,19 +164,20 @@
 /* ============================================================
    HERO
    ============================================================ */
-/* Dark page heroes, like the old site. Unlayered so it beats the light-page utility
-   classes inside the hero markup. */
-.page-hero {
+/* Dark page heroes and dark photo rows, like the old site. Unlayered so it beats the
+   light-page utility classes inside the markup. */
+.page-hero, .dark-section {
   @apply bg-brand-accent-dark;
 }
-.page-hero h1, .page-hero h2 {
+.page-hero h1, .page-hero h2,
+.dark-section h2, .dark-section h3 {
   color: var(--color-surface-alt);
 }
-.page-hero p {
+.page-hero p, .dark-section p {
   color: rgb(239 235 231 / 0.85);
 }
-.page-hero .section-label,
-.page-hero [class*="text-brand-primary"] {
+.page-hero .section-label, .dark-section .section-label,
+.page-hero [class*="text-brand-primary"], .dark-section [class*="text-brand-primary"] {
   color: var(--color-brand-primary-light);
 }
 .page-hero .btn-outline {
