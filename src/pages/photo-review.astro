@@ -1,0 +1,126 @@
+---
+// Photo review for Jim. Lives only on the photo-review branch; never merge to staging or master.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import groups from '@/data/review-groups.json';
+
+const fields = [
+  { name: 'project', label: 'What was the project?', hint: 'e.g. new bank barn frame, springhouse roof and door' },
+  { name: 'town', label: 'Town', hint: '' },
+  { name: 'year', label: 'Year(s)', hint: '' },
+  { name: 'species', label: 'Wood species', hint: '' },
+  { name: 'size', label: 'Size', hint: 'footprint, span, number of bents or trusses, whatever is easy' },
+  { name: 'duration', label: 'How long it took', hint: 'design, cutting, raising' },
+  { name: 'cost', label: 'Rough cost (optional, not published without asking)', hint: '' },
+];
+---
+
+<BaseLayout title="Photo review" description="Photo review" noindex>
+  <section class="pt-36 pb-10">
+    <div class="container-max max-w-3xl">
+      <h1 class="text-3xl md:text-4xl mb-4">Photo review</h1>
+      <p class="text-brand-dark-light mb-3">
+        These are the projects from your photos that look strongest for the website. For each one: tap the photos worth showing (a gold border means picked), fill in what you know, and hit Send. You can do one project at a time and come back later.
+      </p>
+      <p class="text-brand-dark-light mb-3">
+        If a photo doesn't belong in the group, leave it unpicked and say so in the notes. Short answers are fine; we'll talk through the stories on a call.
+      </p>
+      <nav class="flex flex-wrap gap-2 mt-6">
+        {groups.map((g) => <a href={`#group-${g.id}`} class="btn btn-outline">{g.id}: {g.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {groups.map((g) => (
+    <section id={`group-${g.id}`} class="py-10 border-t border-surface-alt">
+      <div class="container-max">
+        <h2 class="text-2xl mb-1">{g.id}. {g.title}</h2>
+        <p class="text-brand-dark-light mb-1">{g.dates}, {g.photos.length} photos</p>
+        <p class="text-brand-dark-light mb-6">{g.note}</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+          {g.photos.map((n) => (
+            <div class="relative">
+              <button type="button" class="photo-pick block w-full aspect-square overflow-hidden rounded-lg border-4 border-transparent" data-group={g.id} data-n={n} aria-pressed="false" aria-label={`Pick photo ${n}`}>
+                <img src={`/review-photos/${n}.jpg`} alt={`Photo ${n}`} loading="lazy" class="w-full h-full object-cover" />
+              </button>
+              <span class="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-0.5 rounded">#{n}</span>
+              <a href={`/review-photos/${n}.jpg`} target="_blank" rel="noopener" class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">View</a>
+            </div>
+          ))}
+        </div>
+
+        <form name="photo-review" netlify netlify-honeypot="bot-field" class="review-form max-w-2xl space-y-4" data-group={g.id}>
+          <input type="hidden" name="form-name" value="photo-review" />
+          <input type="hidden" name="group" value={`${g.id}: ${g.title}`} />
+          <input type="hidden" name="photos" value="" />
+          <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+          {fields.map((f) => (
+            <label class="block">
+              <span class="block font-medium text-brand-dark mb-1">{f.label}</span>
+              <input type="text" name={f.name} placeholder={f.hint} class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+            </label>
+          ))}
+          <label class="block">
+            <span class="block font-medium text-brand-dark mb-1">Anything tricky about it, or anything you're proud of?</span>
+            <textarea name="story" rows="4" class="w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
+          </label>
+          <label class="block">
+            <span class="block font-medium text-brand-dark mb-1">OK to show this project on the site? Would the client give a quote?</span>
+            <input type="text" name="client" class="w-full rounded-lg border border-gray-300 px-3 py-2" />
+          </label>
+          <label class="block">
+            <span class="block font-medium text-brand-dark mb-1">Other notes (wrong photos in this group, etc.)</span>
+            <textarea name="notes" rows="2" class="w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
+          </label>
+          <p class="text-sm text-brand-dark-light"><span class="picked-count">0</span> photos picked</p>
+          <button type="submit" class="btn btn-primary">Send {g.id}</button>
+          <p class="form-status text-sm" role="status"></p>
+        </form>
+      </div>
+    </section>
+  ))}
+
+  <script>
+    const picked: Record<string, Set<string>> = {};
+
+    document.querySelectorAll<HTMLButtonElement>('.photo-pick').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const g = btn.dataset.group!, n = btn.dataset.n!;
+        const set = (picked[g] ??= new Set());
+        const on = !set.has(n);
+        on ? set.add(n) : set.delete(n);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.classList.toggle('border-brand-primary', on);
+        btn.classList.toggle('border-transparent', !on);
+        const form = document.querySelector<HTMLFormElement>(`.review-form[data-group="${g}"]`)!;
+        form.querySelector('.picked-count')!.textContent = String(set.size);
+      });
+    });
+
+    document.querySelectorAll<HTMLFormElement>('.review-form').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const g = form.dataset.group!;
+        const nums = [...(picked[g] ?? [])].map(Number).sort((a, b) => a - b);
+        (form.elements.namedItem('photos') as HTMLInputElement).value = nums.map((n) => `#${n}`).join(', ');
+        const status = form.querySelector('.form-status')!;
+        const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+        btn.disabled = true;
+        status.textContent = 'Sending...';
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(form) as any).toString(),
+          });
+          if (!res.ok) throw new Error();
+          status.textContent = `Sent ${new Date().toLocaleTimeString()}. You can change things and send again; the latest one wins.`;
+        } catch {
+          status.textContent = 'That didn\'t go through. Try again, or text Sean.';
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  </script>
+</BaseLayout>
